@@ -1,0 +1,41 @@
+# Visual Studio local state and generated output
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.vsidx
+*.ispac
+*.asdatabase
+*.deploymenttargets
+*.deploymentoptions
+*.configsettings
+
+# Local database files and backups
+*.mdf
+*.ndf
+*.ldf
+*.bak
+*.trn
+*.abf
+
+# Dataset files: retain locally until redistribution terms are verified
+*.csv
+products_textdata.txt
+/data/raw/
+/data/processed/
+
+# Local credentials and settings (review tracked XML separately)
+.env
+.env.*
+!.env.example
+*.local.json
+*.pfx
+*.p12
+
+# Temporary files
+~$*
+*.tmp
+*.log
+Thumbs.db
+.DS_Store

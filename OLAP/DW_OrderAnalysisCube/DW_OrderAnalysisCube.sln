@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36930.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{D2ABAB84-BF74-430A-B69E-9DC6D40DDA17}") = "DW_OrderAnalysisCube", "DW_OrderAnalysisCube.dwproj", "{EC2B4642-647F-2143-760A-C1119740A88B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EC2B4642-647F-2143-760A-C1119740A88B}.Development|Default.ActiveCfg = Development
+		{EC2B4642-647F-2143-760A-C1119740A88B}.Development|Default.Build.0 = Development
+		{EC2B4642-647F-2143-760A-C1119740A88B}.Development|Default.Deploy.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {64024AD3-628E-4736-9033-6DB83B1D5EB4}
+	EndGlobalSection
+EndGlobal

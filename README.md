@@ -11,6 +11,12 @@ Fecom Analytics transforms transactional e-commerce data into an integrated, ana
 
 The objective is to provide a consistent analytical foundation for exploring sales, seller performance, freight costs and delivery performance across time and geography.
 
+## Project at a glance
+
+![Power BI report with cascading slicers and charts](assets/powerbi-slicers.png)
+
+*Interactive reporting over the SSAS multidimensional model (Assignment 02, p. 13).* Explore the [engineering implementation](#engineering-implementation) and [report gallery](#report-gallery) below.
+
 ## Dataset
 
 The project uses the fictional [Fecom Inc. e-commerce marketplace dataset](https://www.kaggle.com/datasets/cemeraan/fecom-inc-e-com-marketplace-orders-data-crm) from Kaggle, covering 2022–2024.
@@ -41,12 +47,30 @@ flowchart TD
     I --> K[Power BI reports]
 ```
 
+<details>
+<summary>View the original system architecture diagram</summary>
+
+![Original DWBI pipeline diagram](assets/system-architecture.png)
+
+*Assignment 01, p. 11. The original artwork labels the cube layer “OLTP cubes”; the implemented analytical layer is OLAP, as shown in the Mermaid flow above and Assignment 02.*
+
+</details>
+
 ## Engineering implementation
 
 ### 1. Data preparation and integration
 
 - Prepared relational and flat-file sources using Power Query and T-SQL, addressing invalid keys, duplicate records, inconsistent text and data types.
 - Developed SSIS extraction workflows using OLE DB and flat-file sources, with staging refreshes managed through pre-execution event handlers.
+
+<details>
+<summary>SSIS extraction control flow — seven source datasets</summary>
+
+![SSIS staging extraction workflow](assets/ssis-extraction.png)
+
+*Assignment 01, p. 19.*
+
+</details>
 
 ### 2. Dimensional data warehouse and ETL
 
@@ -55,11 +79,51 @@ flowchart TD
 - Implemented Slowly Changing Dimension Type 2 (SCD Type 2) for customer history using effective dates and current-record indicators.
 - Included a separate SSIS package for fact table completion.
 
+![Conceptual dimensional warehouse schema](assets/star-schema.png)
+
+*Original conceptual schema (Assignment 01, p. 14). The later implemented cube structure is shown below.*
+
+<details>
+<summary>SSIS transformation and historical data management screenshots</summary>
+
+**Dimension-loading control flow**
+
+![SSIS dimension-loading control flow](assets/ssis-transformation.png)
+
+*Assignment 01, p. 29; design-time view.*
+
+**Seller dimension data flow**
+
+![Seller dimension transformations](assets/ssis-seller-dataflow.png)
+
+*Assignment 01, p. 25: derived column, conditional split, sort, conversion and lookup.*
+
+**Customer SCD Type 2**
+
+![SSIS customer history handling](assets/ssis-scd-type2.png)
+
+*Assignment 01, p. 28.*
+
+</details>
+
 ### 3. Multidimensional analytics
 
 - Developed and deployed an SSAS multidimensional cube with five business measures: sales amount, freight amount, item count, delivery days and estimated delivery days.
 - Configured time, seller and location hierarchies and attribute relationships to support multidimensional exploration.
 - Demonstrated five OLAP operations in Excel: roll-up, drill-down, slice, dice and pivot.
+
+![SSAS multidimensional cube structure](assets/ssas-cube.png)
+
+*Assignment 02, p. 4: fact measure group, dimension definitions and data source view.*
+
+<details>
+<summary>Excel OLAP exploration</summary>
+
+![Excel PivotTable using the SSAS cube](assets/excel-olap.png)
+
+*Assignment 02, p. 10: date hierarchy exploration.*
+
+</details>
 
 ### 4. Business intelligence
 
@@ -71,6 +135,36 @@ Developed four reporting approaches in Power BI using the SSAS cube as the analy
 | Cascading slicers | Country/city filtering across charts |
 | Drill-down | Year-to-quarter-to-month analysis |
 | Drillthrough | Country summary to context-filtered seller details |
+
+## Report gallery
+
+The following are actual screenshots from the completed Assignment 02, not mock-ups. The original editable Power BI and Excel files are not included in the supplied project archive.
+
+### Matrix reporting
+
+![Power BI matrix report](assets/powerbi-matrix.png)
+
+*Assignment 02, p. 12: sales amount, item count and freight amount across analytical dimensions.*
+
+### Cascading slicers
+
+[View the interactive filtering screenshot](assets/powerbi-slicers.png) shown in the project overview above (Assignment 02, p. 13).
+
+### Hierarchical drill-down
+
+![Power BI hierarchical drill-down](assets/powerbi-drilldown.png)
+
+*Assignment 02, p. 13: date hierarchy drill-down.*
+
+### Context-sensitive drillthrough
+
+| Country-level summary | Seller-level detail |
+| --- | --- |
+| ![Country summary report](assets/powerbi-drillthrough-summary.png) | ![Filtered seller detail report](assets/powerbi-drillthrough.png) |
+
+*Assignment 02, p. 14: the source summary and destination detail views. Select either image to inspect it at full size.*
+
+[Visual evidence index and source pages](assets/README.md).
 
 ## Technology stack
 
@@ -87,10 +181,10 @@ Developed four reporting approaches in Power BI using the SSAS cube as the analy
 
 - `sql/` — operational database and data warehouse SQL scripts.
 - `etl/DWBI_SLIIT_Assignment/` — SSIS solution and packages for extraction, transformation/loading and fact completion.
-- `olap/DW_OrderAnalysisCube/` — SSAS solution, cube, data source view, dimensions and partitions.
+- `OLAP/DW_OrderAnalysisCube/` — SSAS solution, cube, data source view, dimensions and partitions.
 - `docs/` — [Data Warehouse and ETL (Assignment 01)](docs/Assignment_01_Data_Warehouse.pdf) and [OLAP and BI (Assignment 02)](docs/Assignment_02_OLAP_and_BI.pdf).
 - `reports/` — intended location for original Power BI and Excel files when available.
-- `assets/` — intended location for architecture diagrams and report screenshots.
+- [`assets/`](assets/) — original architecture diagrams and implementation/report screenshots, with a [source index](assets/README.md).
 
 ## Local setup and reproduction
 

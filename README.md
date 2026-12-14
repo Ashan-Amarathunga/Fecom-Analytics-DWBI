@@ -11,7 +11,7 @@ Fecom Analytics transforms transactional e-commerce data into an integrated, ana
 
 The objective is to provide a consistent analytical foundation for exploring sales, seller performance, freight costs and delivery performance across time and geography.
 
-## Project at a glance
+## Project at a glance (P.S. : only few sections from the application displayed)
 
 ![Power BI report with cascading slicers and charts](assets/powerbi-slicers.png)
 
